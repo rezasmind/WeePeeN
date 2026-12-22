@@ -94,6 +94,7 @@ impl Default for TunClient {
 
 /// Resolves the bundled `weepeen-helper` / `aether-tun-helper` binary location.
 pub fn resolve_tun_helper(configured: Option<&str>) -> Option<PathBuf> {
+    if cfg!(windows) { return std::env::current_exe().ok(); }
     if let Some(p) = configured.map(str::trim).filter(|s| !s.is_empty()) {
         let pb = PathBuf::from(p);
         if pb.is_file() {
@@ -160,9 +161,7 @@ pub fn resolve_singbox_binary(helper_path: Option<&Path>) -> Option<PathBuf> {
 }
 
 #[cfg(windows)]
-async fn send_daemon_rpc(_: serde_json::Value) -> Result<DaemonResponse> {
-    bail!("Windows preview supports SOCKS5 only")
-}
+use crate::windows_tun::request as send_daemon_rpc;
 
 #[cfg(unix)]
 async fn send_daemon_rpc(payload: serde_json::Value) -> Result<DaemonResponse> {
@@ -452,7 +451,7 @@ impl TunClient {
     where
         F: Fn(HelperEvent) + Send + Sync + Clone + 'static,
     {
-        if !is_daemon_ready().await {
+        if cfg!(target_os = "macos") && !is_daemon_ready().await {
             install_daemon_once(helper_path).await?;
         }
 

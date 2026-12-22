@@ -18,6 +18,13 @@ use views::speed_scan::SpeedScanView;
 const TAILWIND_CSS: &str = include_str!("../assets/tailwind.css");
 
 fn main() {
+    #[cfg(windows)]
+    if std::env::args().nth(1).as_deref() == Some("--windows-tun") {
+        if aether_core::windows_tun::run_helper().is_err() {
+            std::process::exit(1);
+        }
+        return;
+    }
     env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("info")).init();
 
     let window = WindowBuilder::new()

@@ -335,6 +335,8 @@ impl AetherEngine {
                 }
             }
 
+            #[cfg(windows)]
+            let _ = child.start_kill();
             let waited =
                 tokio::time::timeout(std::time::Duration::from_secs(3), child.wait()).await;
 

@@ -66,12 +66,6 @@ pub struct UiState {
 impl UiState {
     pub fn init() -> Self {
         let cfg = AppConfig::load().unwrap_or_default();
-        #[cfg(windows)]
-        let cfg = {
-            let mut cfg = cfg;
-            cfg.tun.enabled = false;
-            cfg
-        };
         let masque_path = cfg
             .active_profile()
             .map(|p| p.advanced.masque_config_path.clone())

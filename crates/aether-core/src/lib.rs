@@ -7,6 +7,10 @@ pub mod scanner;
 pub mod speedtest;
 pub mod sysproxy;
 pub mod tun_client;
+#[cfg(any(windows, test))]
+mod windows_config;
+#[cfg(windows)]
+pub mod windows_tun;
 
 use std::net::{SocketAddr, TcpListener};
 use std::path::PathBuf;

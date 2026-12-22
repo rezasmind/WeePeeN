@@ -231,7 +231,20 @@ pub fn SimpleSettingsView(state: UiState) -> Element {
                 }
 
                 } else {
-                    p { class: "wp-glass rounded-2xl p-4 text-sm", "SOCKS5 preview · Configure your browser with the local address shown after connecting. Other apps keep their usual connection." }
+                    div { class: "wp-glass rounded-2xl p-4 flex items-center justify-between gap-4",
+                        div {
+                            div { class: "text-sm font-medium", "Windows system VPN" }
+                            p { class: "text-xs text-white/70 mt-1", "Approve administrator access when connecting. Turn off for SOCKS5 only. Reconnect to apply changes." }
+                        }
+                        Switch {
+                            checked: cfg.tun.enabled,
+                            onchange: move |v| {
+                                let mut s = state;
+                                s.config.write().tun.enabled = v;
+                                s.save_config();
+                            },
+                        }
+                    }
                 }
                 div { class: "wp-glass rounded-[24px] p-4 flex flex-col gap-3",
                     button {

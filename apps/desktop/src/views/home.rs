@@ -170,7 +170,7 @@ pub fn HomeView(state: UiState) -> Element {
                 }
             }
 
-            if cfg.tun.enabled && !tun.daemon_ready {
+            if cfg!(target_os = "macos") && cfg.tun.enabled && !tun.daemon_ready {
                 div { class: "relative z-20 mx-5 my-1 wp-glass rounded-2xl px-3.5 py-2 flex items-center justify-between gap-2 shrink-0",
                     div { class: "text-[11px] text-white/85 leading-snug", "{helper_label}" }
                     button {
@@ -211,6 +211,8 @@ pub fn HomeView(state: UiState) -> Element {
                                 "Secured Connection"
                             } else if is_connected && !cfg.tun.enabled {
                                 "Proxy Active"
+                            } else if is_connected && !matches!(tun.state, TunState::Starting) && tun_stuck_stopped {
+                                "VPN inactive · Local proxy only"
                             } else if is_connected {
                                 "Activating sing-box TUN…"
                             } else if is_busy {
