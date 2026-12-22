@@ -1,0 +1,31 @@
+[package]
+name = "aether-tun"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "aether_tun"
+path = "src/lib.rs"
+
+[[bin]]
+name = "aether-tun-helper"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+log.workspace = true
+env_logger.workspace = true
+clap.workspace = true
+ipnet.workspace = true
+parking_lot.workspace = true
+libc.workspace = true
+tun2proxy = { version = "0.8.10", default-features = false, features = ["udpgw"] }
+tun = { version = "0.8.17", features = ["async"] }
+tproxy-config = { version = "8.0.0", default-features = false }
+socks5-impl = { version = "0.10.3", default-features = false, features = ["protocol", "tokio", "serde"] }

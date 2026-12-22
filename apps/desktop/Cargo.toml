@@ -1,0 +1,25 @@
+[package]
+name = "aether-vpn-desktop"
+version = "0.5.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+
+[[bin]]
+name = "weepeen"
+path = "src/main.rs"
+
+[dependencies]
+aether-core = { path = "../../crates/aether-core" }
+anyhow = "1"
+base64 = "0.22"
+chrono = { version = "0.4", features = ["serde"] }
+dioxus = { version = "0.7.10", features = ["desktop"] }
+log = "0.4"
+env_logger = "0.11"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+strum = { version = "0.27", features = ["derive"] }
+tokio = { version = "1", features = ["full"] }
+tokio-util = { version = "0.7", features = ["rt", "io"] }
+tw_merge = "0.1.22"
+uuid = { version = "1", features = ["v4", "serde"] }

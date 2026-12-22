@@ -1,0 +1,14 @@
+/target/
+/dist/
+.serena/
+node_modules/
+.DS_Store
+apps/desktop/assets/tailwind.css
+apps/desktop/assets/sing-box
+apps/desktop/assets/weepeen-logo.png
+apps/desktop/assets/AppIcon.icns
+.env*
+*.pem
+*.key
+aether-*.toml
+lastconn.toml

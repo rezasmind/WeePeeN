@@ -1,0 +1,33 @@
+use dioxus::prelude::*;
+use tw_merge::tw_merge;
+
+#[component]
+pub fn Textarea(
+    #[props(into, default)] class: Option<String>,
+    #[props(into, optional)] id: Option<String>,
+    #[props(into, default)] placeholder: Option<String>,
+    #[props(into, optional)] value: Option<String>,
+    #[props(default = false)] disabled: bool,
+    #[props(default = 4)] rows: i64,
+    #[props(optional)] oninput: Option<EventHandler<FormEvent>>,
+) -> Element {
+    let class = tw_merge!(
+        "border-input placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 dark:bg-input/30 flex min-h-16 w-full rounded-md border bg-transparent px-3 py-2 text-sm text-foreground shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-50",
+        class.as_deref().unwrap_or("")
+    );
+    rsx! {
+        textarea {
+            class: "{class}",
+            id: id.as_deref(),
+            placeholder: placeholder.as_deref().unwrap_or(""),
+            value: value.as_deref().unwrap_or(""),
+            disabled,
+            rows,
+            oninput: move |e| {
+                if let Some(handler) = &oninput {
+                    handler.call(e);
+                }
+            },
+        }
+    }
+}
